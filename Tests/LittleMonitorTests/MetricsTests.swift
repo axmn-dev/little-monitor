@@ -7,7 +7,7 @@ final class MetricsTests: XCTestCase {
         XCTAssertNil(cpuPercent(previous: [1, 2, 3, 4], current: [1, 2, 3, 4]))
     }
     func testCounterWraparound() {
-        XCTAssertEqual(cpuPercent(previous: [.max - 9, 0, 0, 0], current: [10, 0, 20, 0])!, 50, accuracy: 0.001)
+        XCTAssertEqual(cpuPercent(previous: [UInt32.max - 9, 0, 0, 0], current: [10, 0, 20, 0])!, 50, accuracy: 0.001)
     }
     func testUnknownIsNotZero() {
         XCTAssertEqual(percent(nil), "—")
